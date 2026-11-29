@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Thanh Danh — Digital IC, Embedded C++ &amp; Industrial Systems</title>
-  <meta name="description" content="Engineering Portfolio of Lê Thanh Danh (Danhle23) — Electronics & Telecommunications (Control & Automation), VNUHCM-University of Science. SystemVerilog AMBA APB3 RTL, Zero-Heap Embedded C++17 IIoT, Custom C++17 Systems & MATLAB Numerical Solvers." />
-  <meta property="og:title" content="Lê Thanh Danh — Digital IC, Embedded C++ &amp; Industrial Systems" />
+  <title>Lê Thanh Danh | Digital IC, Embedded C++ &amp; Industrial Systems</title>
+  <meta name="description" content="Engineering Portfolio of Lê Thanh Danh (Danhle23) at VNUHCM-University of Science. SystemVerilog AMBA APB3 RTL, Zero-Heap Embedded C++17 IIoT, Custom C++17 Systems, KiCad PCBA &amp; MATLAB Numerical Solvers." />
+  <meta property="og:title" content="Lê Thanh Danh | Digital IC, Embedded C++ &amp; Industrial Systems" />
   <meta property="og:description" content="SystemVerilog AMBA APB3 SoC IP, Zero-Heap C++17 RS485/Modbus-RTU Telemetry, ASan-Verified C++17 Engines &amp; Interactive Hardware Timing Bench." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://danhle23.github.io/" />
@@ -20,11 +20,11 @@
       --panel: #efede6;
       --surface: #fbfaf7;
       --ink: #141413;
-      --ink-2: #4a4945;
-      --muted: #78766f;
+      --ink-2: #3f3e3a;
+      --muted: #595750;
       --line: #d8d5cc;
-      --signal: #c84b31;
-      --ok: #1f6f43;
+      --signal: #b53d24;
+      --ok: #1b633b;
       --trace-hi: #141413;
     }
     [data-theme="carbon"] {
@@ -32,16 +32,16 @@
       --panel: #191917;
       --surface: #151514;
       --ink: #eceae3;
-      --ink-2: #b5b2a8;
-      --muted: #7d7a72;
+      --ink-2: #c4c1b7;
+      --muted: #9c998f;
       --line: #2a2926;
-      --signal: #e06348;
-      --ok: #4ca973;
+      --signal: #eb6f54;
+      --ok: #58b880;
       --trace-hi: #eceae3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -49,7 +49,14 @@
       font-size: 15px;
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+    ::selection { background: var(--signal); color: var(--surface); }
+    a[href], button, summary, select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     }
     .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 
@@ -84,7 +91,7 @@
       text-decoration: none;
       font-size: 13.5px;
     }
-    .brand-coord { color: var(--muted); font-size: 11.5px; }
+    .brand-coord { color: var(--muted); font-size: 12px; }
     .nav {
       display: flex;
       align-items: center;
@@ -102,7 +109,7 @@
       border: 1px solid var(--line);
       color: var(--ink-2);
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
+      font-size: 12px;
       padding: 3px 8px;
       cursor: pointer;
     }
@@ -152,7 +159,7 @@
       border: 1px solid var(--line);
       color: var(--ink-2);
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
+      font-size: 12px;
       padding: 2px 7px;
       cursor: pointer;
     }
@@ -176,7 +183,7 @@
     .spec-k {
       color: var(--muted);
       text-transform: uppercase;
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.06em;
     }
     .spec-v { color: var(--ink); word-break: break-word; }
@@ -196,7 +203,7 @@
       padding: 10px 24px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -216,7 +223,7 @@
       border-right: 1px solid var(--line);
       padding: 10px 16px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
@@ -239,7 +246,7 @@
       font-size: 12px;
     }
     .ctrl-group { display: inline-flex; align-items: center; gap: 6px; }
-    .ctrl-label { color: var(--muted); font-size: 11px; }
+    .ctrl-label { color: var(--muted); font-size: 12px; }
     .hex-input, .mode-select {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -254,7 +261,7 @@
       border: 1px solid var(--line);
       color: var(--ink-2);
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
+      font-size: 12px;
       padding: 4px 8px;
       cursor: pointer;
     }
@@ -278,7 +285,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-top: 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-2);
     }
     .reg-strip code { color: var(--ink); font-weight: 500; }
@@ -327,17 +334,17 @@
       flex-wrap: wrap;
       margin-bottom: 6px;
     }
-    .proj-title { font-size: 16.5px; font-weight: 600; letter-spacing: -0.015em; }
+    .proj-title { font-size: 18.5px; font-weight: 600; letter-spacing: -0.015em; }
     .proj-title a { color: var(--ink); text-decoration: none; }
     .proj-title a:hover { color: var(--signal); }
-    .proj-meta { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+    .proj-meta { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
     .ci-dot { color: var(--ok); font-weight: 500; }
     .proj-desc { color: var(--ink-2); font-size: 14px; margin-bottom: 12px; max-width: 68ch; }
     .proj-specs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 16px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
     }
     .proj-specs span::before { content: "▪ "; color: var(--ink-2); }
@@ -346,7 +353,7 @@
     .tech-drawer { margin-top: 12px; }
     .tech-drawer summary {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-2);
       cursor: pointer;
       user-select: none;
@@ -365,7 +372,7 @@
     .reg-mini-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11.5px;
+      font-size: 12px;
       margin-top: 8px;
     }
     .reg-mini-table th, .reg-mini-table td {
@@ -381,7 +388,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      font-size: 11.5px;
+      font-size: 12px;
     }
     .drawer-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
     .drawer-links a:hover { color: var(--signal); }
@@ -424,6 +431,82 @@
       .matrix-col:last-child { border-bottom: none; }
     }
 
+    /* Contract Engineering Scope */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .scope-cell {
+      padding: 20px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .scope-cell:nth-child(2n) { border-right: none; }
+    .scope-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .scope-cell h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .scope-cell p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.56;
+      max-width: 58ch;
+    }
+    .engage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .engage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .engage-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      background: var(--ink);
+      color: var(--surface);
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+    }
+    .engage-cta:hover { background: var(--signal); border-color: var(--signal); color: #ffffff; }
+    .engage-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      border: 1px solid var(--line);
+    }
+    .engage-secondary:hover { border-color: var(--ink); }
+    @media (max-width: 740px) {
+      .scope-grid { grid-template-columns: 1fr; }
+      .scope-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+      .scope-cell:last-child { border-bottom: none; }
+      .engage-bar { padding: 16px 20px; }
+    }
+
     footer {
       display: flex;
       justify-content: space-between;
@@ -460,10 +543,11 @@
         <a href="#" class="brand-name">Lê Thanh Danh</a>
         <span class="brand-coord">HCMUS · 24DTV_DKD2</span>
       </div>
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary">
         <a href="#work" data-i18n="nav_work">Work</a>
         <a href="#bench" data-i18n="nav_bench">Lab Bench</a>
         <a href="#stack" data-i18n="nav_stack">Disciplines</a>
+        <a href="#consulting" data-i18n="nav_consult">Consulting</a>
         <a href="./Le_Thanh_Danh_CV.pdf" target="_blank" rel="noopener">CV.pdf ↗</a>
         <a href="https://github.com/Danhle23" target="_blank" rel="noopener">GitHub ↗</a>
         <button class="util-btn" id="langToggle" type="button" aria-label="Switch language">VI</button>
@@ -471,15 +555,17 @@
       </nav>
     </header>
 
+    <main>
     <section class="intro">
       <div class="intro-main">
         <h1 data-i18n="hero_title">Digital IC, Embedded Firmware &amp; Industrial Telemetry.</h1>
         <p class="intro-lead" data-i18n="hero_lead">
-          Third-year Electronics &amp; Telecommunications student (Control &amp; Automation track) at VNUHCM – University of Science.
-          I design synthesizable SystemVerilog RTL peripherals, zero-heap C++17 firmware for noisy industrial RS485/Modbus buses,
-          and memory-safe systems verified under automated CI.
+          Electronics &amp; Telecommunications engineer (Control &amp; Automation track) at VNUHCM, University of Science.
+          I build synthesizable SystemVerilog RTL peripherals, zero-heap C++17 firmware for industrial RS485/Modbus buses,
+          turnkey KiCad PCBA packages, and memory-safe systems verified under automated CI.
         </p>
         <div class="intro-links mono">
+          <a href="#consulting" data-i18n="cta_hire">Commission a Project</a>
           <a href="./Le_Thanh_Danh_CV.pdf" target="_blank" rel="noopener" data-i18n="cta_cv">Read Resume (1-Page PDF)</a>
           <a href="https://github.com/Danhle23" target="_blank" rel="noopener">github.com/Danhle23</a>
           <a href="mailto:danhle2305@gmail.com">danhle2305@gmail.com</a>
@@ -698,6 +784,8 @@
                 <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway/blob/main/include/iiot/modbus_rtu.hpp" target="_blank" rel="noopener">modbus_rtu.hpp ↗</a>
                 <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway/blob/main/include/iiot/ring_buffer.hpp" target="_blank" rel="noopener">ring_buffer.hpp ↗</a>
                 <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway/blob/main/include/iiot/fault_monitor.hpp" target="_blank" rel="noopener">fault_monitor.hpp ↗</a>
+                <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway/blob/main/hardware/BOM_JLCPCB.csv" target="_blank" rel="noopener">BOM_JLCPCB.csv ↗</a>
+                <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway/blob/main/hardware/HARDWARE_REFERENCE.md" target="_blank" rel="noopener">STM32G070 + RS485 Hardware Spec ↗</a>
               </div>
             </div>
           </details>
@@ -765,7 +853,7 @@
           </div>
           <details class="tech-drawer">
             <summary>[+] Inspect MATLAB Workbench Screenshot</summary>
-            <img class="drawer-img" src="./assets/matlab_studio.png" alt="MATLAB Numerical Computing Studio interface" loading="lazy" />
+            <img class="drawer-img" src="./assets/matlab_studio.png" width="1920" height="1185" style="height:auto;" alt="MATLAB Numerical Computing Studio interface" loading="lazy" />
           </details>
         </div>
       </article>
@@ -833,11 +921,56 @@
       </div>
     </section>
 
+    <!-- Contract Engineering & Direct Project Scope -->
+    <div class="sec-bar mono" id="consulting">
+      <span data-i18n="con_hdr_l">Contract Engineering &amp; Custom Builds</span>
+      <span data-i18n="con_hdr_r">Fixed-Milestone or $25 USD/hr · Verified Day-1 Proof</span>
+    </div>
+    <section aria-labelledby="consulting">
+      <div class="scope-grid">
+        <div class="scope-cell">
+          <h3 data-i18n="con_1_t">STM32 / ESP32 Firmware &amp; RS485 Fieldbus</h3>
+          <p data-i18n="con_1_p">
+            Deterministic C and zero-heap C++17 drivers for STM32 (HAL/LL, FreeRTOS) and ESP32 (ESP-IDF). Includes UART DMA ring buffers, Modbus-RTU/TCP masters and slaves, hardware watchdogs, and MQTT/HTTPS telemetry.
+          </p>
+        </div>
+        <div class="scope-cell">
+          <h3 data-i18n="con_2_t">KiCad Schematic &amp; Turnkey JLCPCB Packages</h3>
+          <p data-i18n="con_2_p">
+            2-layer and 4-layer mixed-signal and industrial control boards with reverse-polarity MOSFETs and SM712 TVS surge clamping. Delivered with DRC-clean Gerbers, drill files, LCSC BOM.csv, and CPL pick-and-place tables.
+          </p>
+        </div>
+        <div class="scope-cell">
+          <h3 data-i18n="con_3_t">SystemVerilog RTL &amp; Self-Checking Testbenches</h3>
+          <p data-i18n="con_3_p">
+            Synthesizable AMBA APB3 peripherals, synchronous FIFOs, 2-FF CDC synchronizers, and FSM controllers verified with Verilator (-Wall) lint scripts, Yosys synthesis checks, and automated Icarus Verilog regressions.
+          </p>
+        </div>
+        <div class="scope-cell">
+          <h3 data-i18n="con_4_t">MATLAB Numerical Workbenches &amp; C++17 Tools</h3>
+          <p data-i18n="con_4_p">
+            OOP MATLAB App Designer interfaces, FIR/IIR signal-filtering pipelines, Python hardware-in-the-loop test harnesses, and ASan/UBSan-verified C++17 algorithmic engines with reproducible unit tests.
+          </p>
+        </div>
+      </div>
+      <div class="engage-bar">
+        <span data-i18n="con_note">
+          Every project starts with a concrete Day-1 verification artifact (simulation waveform, compiled test log, or schematic block review) before milestone sign-off.
+        </span>
+        <div class="engage-actions">
+          <a class="engage-cta" href="mailto:danhle2305@gmail.com?subject=Engineering%20Project%20Inquiry&amp;body=Hi%20Danh%2C%0A%0A1.%20Target%20MCU%20%2F%20Board%20%2F%20Language%3A%20%0A2.%20Key%20Deliverables%3A%20%0A3.%20Target%20Timeline%20%26%20Budget%3A%20" data-i18n="con_btn_mail">Send Project Spec via Email</a>
+          <a class="engage-secondary" href="https://www.freelancer.com/u/danhle2305" target="_blank" rel="noopener" data-i18n="con_btn_fl">Hire via Freelancer Escrow ↗</a>
+        </div>
+      </div>
+    </section>
+    </main>
+
     <footer class="mono">
-      <span>Lê Thanh Danh · VNUHCM – University of Science · Ho Chi Minh City</span>
+      <span>Lê Thanh Danh · VNUHCM, University of Science · Ho Chi Minh City</span>
       <span>
         <a href="./Le_Thanh_Danh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
         <a href="https://github.com/Danhle23" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.freelancer.com/u/danhle2305" target="_blank" rel="noopener">Freelancer</a> ·
         <a href="mailto:danhle2305@gmail.com">danhle2305@gmail.com</a>
       </span>
     </footer>
@@ -870,8 +1003,10 @@
         nav_work: "Work",
         nav_bench: "Lab Bench",
         nav_stack: "Disciplines",
+        nav_consult: "Consulting",
         hero_title: "Digital IC, Embedded Firmware & Industrial Telemetry.",
-        hero_lead: "Third-year Electronics & Telecommunications student (Control & Automation track) at VNUHCM – University of Science. I design synthesizable SystemVerilog RTL peripherals, zero-heap C++17 firmware for noisy industrial RS485/Modbus buses, and memory-safe systems verified under automated CI.",
+        hero_lead: "Electronics & Telecommunications engineer (Control & Automation track) at VNUHCM, University of Science. I build synthesizable SystemVerilog RTL peripherals, zero-heap C++17 firmware for industrial RS485/Modbus buses, turnkey KiCad PCBA packages, and memory-safe systems verified under automated CI.",
+        cta_hire: "Commission a Project",
         cta_cv: "Read Resume (1-Page PDF)",
         sp_uni_k: "University",
         sp_uni_v: "VNUHCM – Univ. of Science",
@@ -889,14 +1024,29 @@
         p4_desc: "6-Tab OOP desktop workbench separating UI layout controllers from 16 standalone numerical solver engines: Newton-Raphson, adaptive Banach fixed-point, Barycentric Lagrange interpolation, multi-model least squares, O(h⁴) finite-difference stencils, and composite Simpson 1/3 & 3/8 integration.",
         p5_desc: "Full-stack e-commerce telemetry application tracking historical product pricing curves to flag artificial pre-campaign price inflation and compute genuine baseline discounts.",
         stack_hdr_l: "Technical Disciplines",
-        stack_hdr_r: "Silicon · Fieldbus · Signal & Software"
+        stack_hdr_r: "Silicon · Fieldbus · Signal & Software",
+        con_hdr_l: "Contract Engineering & Custom Builds",
+        con_hdr_r: "Fixed-Milestone or $25 USD/hr · Verified Day-1 Proof",
+        con_1_t: "STM32 / ESP32 Firmware & RS485 Fieldbus",
+        con_1_p: "Deterministic C and zero-heap C++17 drivers for STM32 (HAL/LL, FreeRTOS) and ESP32 (ESP-IDF). Includes UART DMA ring buffers, Modbus-RTU/TCP masters and slaves, hardware watchdogs, and MQTT/HTTPS telemetry.",
+        con_2_t: "KiCad Schematic & Turnkey JLCPCB Packages",
+        con_2_p: "2-layer and 4-layer mixed-signal and industrial control boards with reverse-polarity MOSFETs and SM712 TVS surge clamping. Delivered with DRC-clean Gerbers, drill files, LCSC BOM.csv, and CPL pick-and-place tables.",
+        con_3_t: "SystemVerilog RTL & Self-Checking Testbenches",
+        con_3_p: "Synthesizable AMBA APB3 peripherals, synchronous FIFOs, 2-FF CDC synchronizers, and FSM controllers verified with Verilator (-Wall) lint scripts, Yosys synthesis checks, and automated Icarus Verilog regressions.",
+        con_4_t: "MATLAB Numerical Workbenches & C++17 Tools",
+        con_4_p: "OOP MATLAB App Designer interfaces, FIR/IIR signal-filtering pipelines, Python hardware-in-the-loop test harnesses, and ASan/UBSan-verified C++17 algorithmic engines with reproducible unit tests.",
+        con_note: "Every project starts with a concrete Day-1 verification artifact (simulation waveform, compiled test log, or schematic block review) before milestone sign-off.",
+        con_btn_mail: "Send Project Spec via Email",
+        con_btn_fl: "Hire via Freelancer Escrow ↗"
       },
       vi: {
         nav_work: "Dự án",
         nav_bench: "Bàn đo Xung",
         nav_stack: "Chuyên môn",
+        nav_consult: "Nhận Dự Án",
         hero_title: "Thiết kế Vi mạch Số, Hệ thống Nhúng & Tự động hóa Công nghiệp.",
-        hero_lead: "Sinh viên năm 3 Khoa Điện tử – Viễn thông (hướng Điều khiển Tự động), Trường ĐH Khoa học Tự nhiên – ĐHQG-HCM. Tập trung thiết kế lõi IP SystemVerilog RTL chuẩn bus AMBA APB3, firmware C++17 không cấp phát động (Zero-Heap) cho mạng công nghiệp RS485/Modbus-RTU và các hệ thống tính toán kiểm chứng tự động.",
+        hero_lead: "Chuyên ngành Điện tử và Điều khiển Tự động tại Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM. Trực tiếp thiết kế lõi IP SystemVerilog RTL chuẩn bus AMBA APB3, firmware C++17 Zero-Heap cho mạng công nghiệp RS485/Modbus-RTU, mạch in KiCad trọn gói sản xuất JLCPCB và phần mềm tính toán kiểm chứng tự động.",
+        cta_hire: "Đặt Thiết Kế & Báo Giá",
         cta_cv: "Xem CV Chuẩn ATS (1 Trang PDF)",
         sp_uni_k: "Trường",
         sp_uni_v: "ĐH Khoa học Tự nhiên, ĐHQG-HCM",
@@ -914,7 +1064,20 @@
         p4_desc: "Ứng dụng tính toán khoa học 6 phân hệ OOP tách biệt hoàn toàn giao diện khỏi 16 thuật toán giải tích số độc lập (Newton-Raphson, lặp Banach thích nghi, nội suy Lagrange trọng tâm, sai phân O(h⁴), tích phân Simpson 1/3 & 3/8), vượt qua 25/25 ca kiểm thử tự động.",
         p5_desc: "Nền tảng thu thập chuỗi thời gian lịch sử giá thương mại điện tử nhằm phát hiện hành vi nâng giá khống trước đợt sale và đo lường mức giảm giá thực chất.",
         stack_hdr_l: "Năng Lực Kỹ Thuật Cốt Lõi",
-        stack_hdr_r: "Vi mạch · Nhúng Công nghiệp · Tín hiệu & Phần mềm"
+        stack_hdr_r: "Vi mạch · Nhúng Công nghiệp · Tín hiệu & Phần mềm",
+        con_hdr_l: "Nhận Thiết Kế Phần Cứng, Firmware & Công Cụ Kỹ Thuật",
+        con_hdr_r: "Báo giá trọn gói theo mốc bàn giao hoặc $25 USD/giờ",
+        con_1_t: "Firmware STM32 / ESP32 & Giao Tiếp RS485 Công Nghiệp",
+        con_1_p: "Lập trình C và C++17 Zero-Heap trên STM32 (HAL/LL, FreeRTOS) và ESP32 (ESP-IDF). Xử lý bộ đệm vòng UART DMA, đọc ghi thanh ghi Modbus-RTU/TCP, chống treo Watchdog và đẩy dữ liệu cảnh báo qua MQTT/HTTPS.",
+        con_2_t: "Thiết Kế Mạch KiCad & Xuất Trọn Bộ File Đặt Mạch JLCPCB",
+        con_2_p: "Thiết kế sơ đồ nguyên lý và mạch in PCB 2 đến 4 lớp có mạch chống ngược cực P-MOSFET và chống sét lan truyền SM712. Bàn giao đầy đủ Gerber sạch lỗi DRC, lỗ khoan, bảng linh kiện LCSC BOM.csv và tọa độ gắp máy CPL.",
+        con_3_t: "Thiết Kế Lõi IP SystemVerilog RTL & Testbench Tự Động",
+        con_3_p: "Xây dựng khối ngoại vi AMBA APB3, bộ đệm đồng bộ FIFO, mạch đồng bộ xung nhịp 2-FF CDC và máy trạng thái hữu hạn, kiểm chứng sạch cảnh báo Verilator (-Wall), tổng hợp Yosys và mô phỏng Icarus Verilog.",
+        con_4_t: "Ứng Dụng Tính Toán MATLAB & Phần Mềm C++17 / Python",
+        con_4_p: "Xây dựng giao diện MATLAB App Designer hướng đối tượng, bộ lọc số FIR/IIR khử nhiễu cảm biến, kịch bản kiểm thử phần cứng bằng Python và thuật toán C++17 kiểm tra rò rỉ bộ nhớ bằng ASan/UBSan.",
+        con_note: "Mỗi dự án đều bàn giao bằng chứng kiểm thử ngay Ngày 1 (dạng sóng mô phỏng, log chạy test thực tế hoặc sơ đồ khối nguyên lý) trước khi nghiệm thu từng giai đoạn.",
+        con_btn_mail: "Gửi Đề Bài Qua Email",
+        con_btn_fl: "Thuê Qua Freelancer Escrow ↗"
       }
     };
 
