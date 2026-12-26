@@ -9,13 +9,16 @@
   <meta property="og:description" content="SystemVerilog AMBA APB3 SoC IP, Zero-Heap C++17 RS485/Modbus-RTU Telemetry, ASan-Verified C++17 Engines &amp; Interactive Hardware Timing Bench." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://danhle23.github.io/" />
-  <meta property="og:image" content="https://danhle23.github.io/assets/matlab_studio.png" />
+  <meta property="og:image" content="https://danhle23.github.io/assets/matlab_workbench.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* Hallmark */
     :root, [data-theme="paper"] {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --bg: #f6f5f0;
       --panel: #efede6;
       --surface: #fbfaf7;
@@ -45,20 +48,23 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       font-size: 15px;
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
       transition: background 0.15s ease, color 0.15s ease;
     }
+    h1, h2 { text-wrap: balance; }
     ::selection { background: var(--signal); color: var(--surface); }
     a[href], button, summary, select { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    a:active, button:active, summary:active { opacity: 0.78; }
+    button:disabled, input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     }
-    .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mono { font-family: var(--font-mono); }
 
     .sheet {
       max-width: 940px;
@@ -77,13 +83,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 24px;
+      padding: 12px 24px;
       border-bottom: 1px solid var(--line);
       font-size: 12.5px;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
     .brand-name {
       font-weight: 600;
       letter-spacing: -0.01em;
@@ -95,7 +101,7 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .nav a {
@@ -108,9 +114,9 @@
       background: transparent;
       border: 1px solid var(--line);
       color: var(--ink-2);
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       cursor: pointer;
     }
     .util-btn:hover { border-color: var(--ink); color: var(--ink); }
@@ -122,7 +128,7 @@
       border-bottom: 1px solid var(--line);
     }
     .intro-main {
-      padding: 36px 28px 34px 24px;
+      padding: 36px 28px 32px 24px;
       border-right: 1px solid var(--line);
     }
     .intro-main h1 {
@@ -130,7 +136,7 @@
       font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1.16;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .intro-lead {
       color: var(--ink-2);
@@ -143,7 +149,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 18px;
+      gap: 12px 16px;
       font-size: 12.5px;
     }
     .intro-links a {
@@ -158,9 +164,9 @@
       background: var(--bg);
       border: 1px solid var(--line);
       color: var(--ink-2);
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
-      padding: 2px 7px;
+      padding: 4px 8px;
       cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
@@ -174,25 +180,24 @@
     .spec-row {
       display: grid;
       grid-template-columns: 98px 1fr;
-      padding: 10px 20px;
+      padding: 12px 20px;
       border-bottom: 1px solid var(--line);
-      gap: 10px;
+      gap: 12px;
       align-items: baseline;
     }
     .spec-row:last-child { border-bottom: none; }
     .spec-k {
       color: var(--muted);
-      text-transform: uppercase;
       font-size: 12px;
-      letter-spacing: 0.06em;
+      letter-spacing: normal;
     }
     .spec-v { color: var(--ink); word-break: break-word; }
 
     @media (max-width: 740px) {
       .intro { grid-template-columns: 1fr; }
-      .intro-main { border-right: none; border-bottom: 1px solid var(--line); padding: 26px 20px; }
+      .intro-main { border-right: none; border-bottom: 1px solid var(--line); padding: 24px 20px; }
       .topbar { padding: 12px 20px; }
-      .spec-row { padding: 9px 20px; }
+      .spec-row { padding: 8px 20px; }
     }
 
     /* Section Bars */
@@ -200,15 +205,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 24px;
+      padding: 12px 24px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: normal;
       color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    @media (max-width: 740px) { .sec-bar { padding: 10px 20px; } }
+    @media (max-width: 740px) { .sec-bar { padding: 12px 20px; } }
 
     /* Interactive Bench */
     .bench { border-bottom: 1px solid var(--line); }
@@ -221,8 +227,8 @@
       background: transparent;
       border: none;
       border-right: 1px solid var(--line);
-      padding: 10px 16px;
-      font-family: "IBM Plex Mono", monospace;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--muted);
       cursor: pointer;
@@ -234,24 +240,24 @@
       font-weight: 500;
       box-shadow: inset 0 -2px 0 var(--signal);
     }
-    .bench-body { padding: 20px 24px 22px; }
-    @media (max-width: 740px) { .bench-body { padding: 16px 20px 18px; } }
+    .bench-body { padding: 20px 24px 24px; }
+    @media (max-width: 740px) { .bench-body { padding: 16px 20px 20px; } }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 12px;
     }
-    .ctrl-group { display: inline-flex; align-items: center; gap: 6px; }
+    .ctrl-group { display: inline-flex; align-items: center; gap: 8px; }
     .ctrl-label { color: var(--muted); font-size: 12px; }
     .hex-input, .mode-select {
       background: var(--bg);
       border: 1px solid var(--line);
       color: var(--ink);
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       padding: 4px 8px;
     }
@@ -260,7 +266,7 @@
       background: var(--bg);
       border: 1px solid var(--line);
       color: var(--ink-2);
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       padding: 4px 8px;
       cursor: pointer;
@@ -270,7 +276,7 @@
     .wave-wrap {
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 12px 10px 8px;
+      padding: 12px 12px 8px;
       overflow-x: auto;
     }
     .wave-svg {
@@ -283,8 +289,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 12px;
       font-size: 12px;
       color: var(--ink-2);
     }
@@ -293,21 +299,21 @@
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 16px;
     }
     .slider-box {
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 10px 12px;
+      padding: 12px;
       font-size: 12px;
     }
-    .slider-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .slider-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
     .slider-box input[type="range"] { width: 100%; accent-color: var(--signal); }
     .frame-box {
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 12px 14px;
+      padding: 12px 16px;
       font-size: 12px;
       line-height: 1.7;
       overflow-x: auto;
@@ -320,30 +326,29 @@
     .proj-list { border-bottom: 1px solid var(--line); }
     .proj-item {
       display: grid;
-      grid-template-columns: 56px 1fr;
+      grid-template-columns: minmax(0, 1fr);
       border-bottom: 1px solid var(--line);
     }
     .proj-item:last-child { border-bottom: none; }
-    .proj-idx { padding: 24px 0 24px 24px; color: var(--muted); font-size: 12px; }
-    .proj-content { padding: 22px 24px 24px 8px; }
+    .proj-content { padding: 24px; }
     .proj-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .proj-title { font-size: 18.5px; font-weight: 600; letter-spacing: -0.015em; }
     .proj-title a { color: var(--ink); text-decoration: none; }
     .proj-title a:hover { color: var(--signal); }
-    .proj-meta { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
-    .ci-dot { color: var(--ok); font-weight: 500; }
+    .proj-meta { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .proj-meta .spec-pass { color: var(--ok); font-weight: 500; }
     .proj-desc { color: var(--ink-2); font-size: 14px; margin-bottom: 12px; max-width: 68ch; }
     .proj-specs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 16px;
+      gap: 8px 16px;
       font-size: 12px;
       color: var(--muted);
     }
@@ -352,7 +357,7 @@
     /* Technical Drawer inside Project */
     .tech-drawer { margin-top: 12px; }
     .tech-drawer summary {
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--ink-2);
       cursor: pointer;
@@ -366,7 +371,7 @@
       margin-top: 12px;
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 14px 16px;
+      padding: 16px;
       font-size: 12.5px;
     }
     .reg-mini-table {
@@ -377,23 +382,23 @@
     }
     .reg-mini-table th, .reg-mini-table td {
       border-bottom: 1px solid var(--line);
-      padding: 6px 8px;
+      padding: 8px;
       text-align: left;
       vertical-align: top;
     }
     .reg-mini-table th { color: var(--muted); font-weight: 500; }
     .reg-mini-table tr:last-child td { border-bottom: none; }
     .drawer-links {
-      margin-top: 10px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       font-size: 12px;
     }
     .drawer-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
     .drawer-links a:hover { color: var(--signal); }
     .drawer-img {
-      margin-top: 10px;
+      margin-top: 12px;
       width: 100%;
       max-width: 660px;
       border: 1px solid var(--line);
@@ -401,9 +406,8 @@
     }
 
     @media (max-width: 740px) {
-      .proj-item { grid-template-columns: 1fr; }
-      .proj-idx { padding: 18px 20px 0; }
-      .proj-content { padding: 6px 20px 20px; }
+      .proj-item { grid-template-columns: minmax(0, 1fr); }
+      .proj-content { padding: 20px; }
     }
 
     /* Technical Disciplines Matrix */
@@ -416,18 +420,17 @@
     .matrix-col:last-child { border-right: none; }
     .matrix-col h3 {
       font-size: 12px;
-      font-family: "IBM Plex Mono", monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--font-mono);
+      letter-spacing: normal;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-weight: 500;
     }
     .matrix-col ul { list-style: none; font-size: 13.2px; color: var(--ink-2); }
-    .matrix-col li { padding: 3px 0; }
+    .matrix-col li { padding: 4px 0; }
     @media (max-width: 740px) {
       .matrix { grid-template-columns: 1fr; }
-      .matrix-col { border-right: none; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+      .matrix-col { border-right: none; border-bottom: 1px solid var(--line); padding: 20px; }
       .matrix-col:last-child { border-bottom: none; }
     }
 
@@ -449,7 +452,7 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .scope-cell p {
       font-size: 13.5px;
@@ -462,8 +465,8 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      padding: 18px 24px;
+      gap: 16px;
+      padding: 20px 24px;
       border-bottom: 1px solid var(--line);
       background: var(--bg);
       font-size: 13px;
@@ -472,37 +475,39 @@
     .engage-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
     }
     .engage-cta {
       display: inline-flex;
       align-items: center;
-      padding: 7px 14px;
+      padding: 8px 16px;
       background: var(--ink);
       color: var(--surface);
       text-decoration: none;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
       border: 1px solid var(--ink);
+      white-space: nowrap;
     }
-    .engage-cta:hover { background: var(--signal); border-color: var(--signal); color: #ffffff; }
+    .engage-cta:hover { background: var(--signal); border-color: var(--signal); color: var(--surface); }
     .engage-secondary {
       display: inline-flex;
       align-items: center;
-      padding: 7px 12px;
+      padding: 8px 12px;
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       border: 1px solid var(--line);
+      white-space: nowrap;
     }
     .engage-secondary:hover { border-color: var(--ink); }
     @media (max-width: 740px) {
       .scope-grid { grid-template-columns: 1fr; }
-      .scope-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+      .scope-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 20px; }
       .scope-cell:last-child { border-bottom: none; }
       .engage-bar { padding: 16px 20px; }
     }
@@ -511,10 +516,15 @@
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 18px 24px;
+      gap: 12px;
+      padding: 20px 24px;
       font-size: 12px;
       color: var(--muted);
+    }
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
     }
     footer a { color: var(--ink-2); text-decoration: none; }
     footer a:hover { color: var(--signal); }
@@ -541,7 +551,7 @@
     <header class="topbar mono">
       <div class="brand">
         <a href="#" class="brand-name">Lê Thanh Danh</a>
-        <span class="brand-coord">HCMUS · 24DTV_DKD2</span>
+        <span class="brand-coord">HCMUS, 24DTV_DKD2</span>
       </div>
       <nav class="nav" aria-label="Primary">
         <a href="#work" data-i18n="nav_work">Work</a>
@@ -552,7 +562,7 @@
         <a href="https://github.com/Danhle23" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/danh-le-6b7b633a3/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <button class="util-btn" id="langToggle" type="button" aria-label="Switch language">VI</button>
-        <button class="util-btn" id="themeToggle" type="button" aria-label="Switch color scheme">CARBON</button>
+        <button class="util-btn" id="themeToggle" type="button" aria-label="Switch color scheme">Carbon</button>
       </nav>
     </header>
 
@@ -571,14 +581,14 @@
           <a href="https://github.com/Danhle23" target="_blank" rel="noopener">github.com/Danhle23</a>
           <a href="https://www.linkedin.com/in/danh-le-6b7b633a3/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="mailto:danhle2305@gmail.com">danhle2305@gmail.com</a>
-          <button class="copy-btn" id="copyEmailBtn" type="button">COPY EMAIL</button>
+          <button class="copy-btn" id="copyEmailBtn" type="button">Copy email</button>
         </div>
       </div>
 
       <div class="spec-table mono">
         <div class="spec-row">
           <span class="spec-k" data-i18n="sp_uni_k">University</span>
-          <span class="spec-v" data-i18n="sp_uni_v">VNUHCM – Univ. of Science</span>
+          <span class="spec-v" data-i18n="sp_uni_v">VNUHCM, Univ. of Science</span>
         </div>
         <div class="spec-row">
           <span class="spec-k" data-i18n="sp_maj_k">Specialization</span>
@@ -586,11 +596,11 @@
         </div>
         <div class="spec-row">
           <span class="spec-k">Silicon / HDL</span>
-          <span class="spec-v">SystemVerilog · AMBA APB3 · Yosys</span>
+          <span class="spec-v">SystemVerilog, AMBA APB3, Yosys</span>
         </div>
         <div class="spec-row">
           <span class="spec-k">Systems / Code</span>
-          <span class="spec-v">C++17 (Zero-Heap / ASan) · C · MATLAB</span>
+          <span class="spec-v">C++17 (Zero-Heap / ASan), C, MATLAB</span>
         </div>
         <div class="spec-row">
           <span class="spec-k" data-i18n="sp_loc_k">Location</span>
@@ -602,20 +612,20 @@
     <!-- Interactive 3-Mode Hardware & Signal Workbench -->
     <div class="sec-bar mono" id="bench">
       <span data-i18n="bench_hdr_l">Interactive Verification &amp; Signal Bench</span>
-      <span data-i18n="bench_hdr_r">RTL · Fieldbus · Digital Filtering</span>
+      <span data-i18n="bench_hdr_r">RTL, Fieldbus, Digital Filtering</span>
     </div>
     <section class="bench">
       <div class="bench-tabs">
-        <button class="bench-tab active" data-pane="uart" type="button">01 / apb_uart.sv — Timing &amp; Mid-Bit Strobe</button>
-        <button class="bench-tab" data-pane="modbus" type="button">02 / modbus_rtu.hpp — RS485 CRC-16 &amp; Faults</button>
-        <button class="bench-tab" data-pane="dsp" type="button">03 / dsp_filter — 50Hz Sensor Noise Attenuation</button>
+        <button class="bench-tab active" data-pane="uart" type="button">01 / apb_uart.sv: Timing &amp; Mid-Bit Strobe</button>
+        <button class="bench-tab" data-pane="modbus" type="button">02 / modbus_rtu.hpp: RS485 CRC-16 &amp; Faults</button>
+        <button class="bench-tab" data-pane="dsp" type="button">03 / dsp_filter: 50Hz Sensor Noise Attenuation</button>
       </div>
 
       <!-- Pane 1: UART Logic Analyzer -->
       <div class="bench-body" id="pane-uart">
         <div class="controls-row mono">
           <div class="ctrl-group">
-            <span class="ctrl-label">TXDATA[7:0]:</span>
+            <span class="ctrl-label">TXData [7:0]:</span>
             <input id="uartHex" class="hex-input" type="text" value="0x5A" maxlength="4" />
           </div>
           <div class="ctrl-group">
@@ -633,7 +643,7 @@
         </div>
 
         <div class="wave-wrap">
-          <svg id="uartSvg" class="wave-svg" viewBox="0 0 760 128" preserveAspectRatio="none"></svg>
+          <svg id="uartSvg" class="wave-svg" viewBox="0 0 760 128" preserveAspectRatio="none" role="img" aria-label="APB3 UART TXD and PCLK timing waveform with mid-bit sampling strobes"></svg>
         </div>
 
         <div class="reg-strip mono">
@@ -679,11 +689,11 @@
           </div>
         </div>
         <div class="wave-wrap">
-          <svg id="dspSvg" class="wave-svg" viewBox="0 0 760 128" preserveAspectRatio="none"></svg>
+          <svg id="dspSvg" class="wave-svg" viewBox="0 0 760 128" preserveAspectRatio="none" role="img" aria-label="First-order IIR digital filter response comparing raw 50Hz noisy ADC signal to filtered output"></svg>
         </div>
         <div class="reg-strip mono">
           <span id="dspStats">y[n] = α·x[n] + (1−α)·y[n−1]</span>
-          <span>Dashed = Raw ADC + 50Hz EMI · Solid = Filtered Control Loop Feedback</span>
+          <span>Dashed = Raw ADC + 50Hz EMI, Solid = Filtered Control Loop Feedback</span>
         </div>
       </div>
     </section>
@@ -696,15 +706,14 @@
     <section class="proj-list">
       <!-- Project 01 -->
       <article class="proj-item">
-        <div class="proj-idx mono">01</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/uart-controller" target="_blank" rel="noopener">
-                AMBA APB3 UART SoC Peripheral IP Core ↗
+                01 / AMBA APB3 UART SoC Peripheral IP Core ↗
               </a>
             </h2>
-            <span class="proj-meta mono"><span class="ci-dot">● CI Passing</span> · SystemVerilog</span>
+            <span class="proj-meta mono"><span class="spec-pass">CI Passing</span><span>SystemVerilog</span></span>
           </div>
           <p class="proj-desc" data-i18n="p1_desc">
             Synthesizable memory-mapped UART slave peripheral for SoC interconnects. Integrates deterministic TX/RX
@@ -718,7 +727,7 @@
             <span>Automated Icarus BFM regression</span>
           </div>
           <details class="tech-drawer">
-            <summary>[+] Register Map (0x00–0x14) &amp; RTL Source Links</summary>
+            <summary>[+] Register Map (0x00..0x14) &amp; RTL Source Links</summary>
             <div class="drawer-box mono">
               <div>32-bit Word-Aligned APB3 Memory Map (<code>apb_uart.sv</code>):</div>
               <table class="reg-mini-table">
@@ -747,15 +756,14 @@
 
       <!-- Project 02 -->
       <article class="proj-item">
-        <div class="proj-idx mono">02</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/iiot-modbus-edge-gateway" target="_blank" rel="noopener">
-                Zero-Heap RS485 / Modbus-RTU Edge Gateway ↗
+                02 / Zero-Heap RS485 / Modbus-RTU Edge Gateway ↗
               </a>
             </h2>
-            <span class="proj-meta mono"><span class="ci-dot">● CI Passing</span> · Embedded C++17</span>
+            <span class="proj-meta mono"><span class="spec-pass">CI Passing</span><span>Embedded C++17</span></span>
           </div>
           <p class="proj-desc" data-i18n="p2_desc">
             Deterministic C++17 firmware engine for retrofitting legacy 3-phase switchgear and cold-storage PLCs without
@@ -796,15 +804,14 @@
 
       <!-- Project 03: QNX Real-Time Toolkit -->
       <article class="proj-item">
-        <div class="proj-idx mono">03</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/qnx-rt-toolkit" target="_blank" rel="noopener">
-                QNX Real-Time Jitter &amp; ELF64 Zero-Heap Auditor ↗
+                03 / QNX Real-Time Jitter &amp; ELF64 Zero-Heap Auditor ↗
               </a>
             </h2>
-            <span class="proj-meta mono"><span class="ci-dot">● CI Passing</span> · C++17 · QNX 8.0 / QEMU</span>
+            <span class="proj-meta mono"><span class="spec-pass">CI Passing</span><span>C++17, QNX 8.0 / QEMU</span></span>
           </div>
           <p class="proj-desc" data-i18n="p_qnx_desc">
             Zero-heap C++17 real-time scheduling latency &amp; jitter analyzer paired with a static ELF64 symbol-table
@@ -822,15 +829,14 @@
 
       <!-- Project 04: BoardGate -->
       <article class="proj-item">
-        <div class="proj-idx mono">04</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/boardgate" target="_blank" rel="noopener">
-                BoardGate — Hardware Release Gate &amp; Atlassian MCP Server ↗
+                04 / BoardGate: Hardware Release Gate &amp; Atlassian MCP Server ↗
               </a>
             </h2>
-            <span class="proj-meta mono"><span class="ci-dot">● Live Docs</span> · TypeScript · Forge · MCP</span>
+            <span class="proj-meta mono"><span class="spec-pass">Live Docs</span><span>TypeScript, Forge, MCP</span></span>
           </div>
           <p class="proj-desc" data-i18n="p_bg_desc">
             Deterministic hardware and firmware release-readiness gate built on Atlassian Forge. Evaluates KiCad DRC/ERC,
@@ -848,15 +854,14 @@
 
       <!-- Project 05: Real University C++17 Team-Lead Project -->
       <article class="proj-item">
-        <div class="proj-idx mono">05</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/smart-campus-parking-cpp" target="_blank" rel="noopener">
-                Smart Campus Parking — Custom C++17 ADTs &amp; Rollback Engine ↗
+                05 / Smart Campus Parking: Custom C++17 ADTs &amp; Rollback Engine ↗
               </a>
             </h2>
-            <span class="proj-meta mono"><span class="ci-dot">● ASan/UBSan Clean</span> · Team Lead (8)</span>
+            <span class="proj-meta mono"><span class="spec-pass">ASan/UBSan Clean</span><span>Team Lead (8)</span></span>
           </div>
           <p class="proj-desc" data-i18n="p3_desc">
             Led an 8-member engineering team to build a deterministic C++17 campus routing and vehicle-relocation engine
@@ -885,15 +890,14 @@
 
       <!-- Project 06 -->
       <article class="proj-item">
-        <div class="proj-idx mono">06</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/DoAn-PhuongPhapTinh-MATLAB" target="_blank" rel="noopener">
-                Numerical Analysis &amp; Simulation Studio ↗
+                06 / Numerical Analysis &amp; Simulation Workbench ↗
               </a>
             </h2>
-            <span class="proj-meta mono">MATLAB R2026a · OOP AppBase</span>
+            <span class="proj-meta mono">MATLAB R2026a, OOP AppBase</span>
           </div>
           <p class="proj-desc" data-i18n="p4_desc">
             6-Tab OOP desktop workbench separating UI layout controllers from 16 standalone numerical solver engines:
@@ -907,22 +911,21 @@
           </div>
           <details class="tech-drawer">
             <summary>[+] Inspect MATLAB Workbench Screenshot</summary>
-            <img class="drawer-img" src="./assets/matlab_studio.png" width="1920" height="1185" style="height:auto;" alt="MATLAB Numerical Computing Studio interface" loading="lazy" />
+            <img class="drawer-img" src="./assets/matlab_workbench.png" width="1920" height="1185" style="height:auto;" alt="MATLAB Numerical Computing Workbench interface" loading="lazy" />
           </details>
         </div>
       </article>
 
       <!-- Project 07 -->
       <article class="proj-item">
-        <div class="proj-idx mono">07</div>
         <div class="proj-content">
           <div class="proj-head">
             <h2 class="proj-title">
               <a href="https://github.com/Danhle23/giathat" target="_blank" rel="noopener">
-                GiaThat — Price Time-Series Anomaly Tracker ↗
+                07 / GiaThat: Price Time-Series Anomaly Tracker ↗
               </a>
             </h2>
-            <span class="proj-meta mono">TypeScript · Next.js · Prisma</span>
+            <span class="proj-meta mono">TypeScript, Next.js, Prisma</span>
           </div>
           <p class="proj-desc" data-i18n="p5_desc">
             Full-stack e-commerce telemetry application tracking historical product pricing curves to flag artificial
@@ -940,7 +943,7 @@
     <!-- Disciplines & Laboratory Stack -->
     <div class="sec-bar mono" id="stack">
       <span data-i18n="stack_hdr_l">Technical Disciplines</span>
-      <span data-i18n="stack_hdr_r">Silicon · Fieldbus · Signal &amp; Software</span>
+      <span data-i18n="stack_hdr_r">Silicon, Fieldbus, Signal &amp; Software</span>
     </div>
     <section class="matrix">
       <div class="matrix-col">
@@ -978,7 +981,7 @@
     <!-- Contract Engineering & Direct Project Scope -->
     <div class="sec-bar mono" id="consulting">
       <span data-i18n="con_hdr_l">Contract Engineering &amp; Custom Builds</span>
-      <span data-i18n="con_hdr_r">Fixed-Milestone or $25 USD/hr · Verified Day-1 Proof</span>
+      <span data-i18n="con_hdr_r">Fixed-Milestone or $25 USD/hr, Verified Day-1 Proof</span>
     </div>
     <section aria-labelledby="consulting">
       <div class="scope-grid">
@@ -1020,12 +1023,12 @@
     </main>
 
     <footer class="mono">
-      <span>Lê Thanh Danh · VNUHCM, University of Science · Ho Chi Minh City</span>
-      <span>
-        <a href="./Le_Thanh_Danh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
-        <a href="https://github.com/Danhle23" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/danh-le-6b7b633a3/" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="https://www.freelancer.com/u/danhle2305" target="_blank" rel="noopener">Freelancer</a> ·
+      <span>Lê Thanh Danh, VNUHCM, University of Science, Ho Chi Minh City</span>
+      <span class="footer-links">
+        <a href="./Le_Thanh_Danh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="https://github.com/Danhle23" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/danh-le-6b7b633a3/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.freelancer.com/u/danhle2305" target="_blank" rel="noopener">Freelancer</a>
         <a href="mailto:danhle2305@gmail.com">danhle2305@gmail.com</a>
       </span>
     </footer>
@@ -1039,7 +1042,7 @@
       const saved = localStorage.getItem("danh_theme");
       if (saved === "carbon" || saved === "paper") root.setAttribute("data-theme", saved);
       function sync() {
-        btn.textContent = root.getAttribute("data-theme") === "paper" ? "CARBON" : "PAPER";
+        btn.textContent = root.getAttribute("data-theme") === "paper" ? "Carbon" : "Paper";
       }
       sync();
       btn.addEventListener("click", function () {
@@ -1064,13 +1067,13 @@
         cta_hire: "Commission a Project",
         cta_cv: "Read Resume (1-Page PDF)",
         sp_uni_k: "University",
-        sp_uni_v: "VNUHCM – Univ. of Science",
+        sp_uni_v: "VNUHCM, Univ. of Science",
         sp_maj_k: "Specialization",
         sp_maj_v: "Electronics, Control & Automation",
         sp_loc_k: "Location",
         sp_loc_v: "Ho Chi Minh City, Vietnam",
         bench_hdr_l: "Interactive Verification & Signal Bench",
-        bench_hdr_r: "RTL · Fieldbus · Digital Filtering",
+        bench_hdr_r: "RTL, Fieldbus, Digital Filtering",
         work_hdr_l: "Selected Engineering Work (7 Verified Repositories)",
         work_hdr_r: "Click [+] for Microarchitecture & Specs",
         p1_desc: "Synthesizable memory-mapped UART slave peripheral for SoC interconnects. Integrates deterministic TX/RX state machines (2-FF CDC synchronizer, false-start glitch rejection, mid-bit sampling) with dual 16×8 circular FIFOs, programmable 16-bit baud divider, W1C error registers, and maskable IRQ generation.",
@@ -1081,9 +1084,9 @@
         p4_desc: "6-Tab OOP desktop workbench separating UI layout controllers from 16 standalone numerical solver engines: Newton-Raphson, adaptive Banach fixed-point, Barycentric Lagrange interpolation, multi-model least squares, O(h⁴) finite-difference stencils, and composite Simpson 1/3 & 3/8 integration.",
         p5_desc: "Full-stack e-commerce telemetry application tracking historical product pricing curves to flag artificial pre-campaign price inflation and compute genuine baseline discounts.",
         stack_hdr_l: "Technical Disciplines",
-        stack_hdr_r: "Silicon · Fieldbus · Signal & Software",
+        stack_hdr_r: "Silicon, Fieldbus, Signal & Software",
         con_hdr_l: "Contract Engineering & Custom Builds",
-        con_hdr_r: "Fixed-Milestone or $25 USD/hr · Verified Day-1 Proof",
+        con_hdr_r: "Fixed-Milestone or $25 USD/hr, Verified Day-1 Proof",
         con_1_t: "STM32 / ESP32 Firmware & RS485 Fieldbus",
         con_1_p: "Deterministic C and zero-heap C++17 drivers for STM32 (HAL/LL, FreeRTOS) and ESP32 (ESP-IDF). Includes UART DMA ring buffers, Modbus-RTU/TCP masters and slaves, hardware watchdogs, and MQTT/HTTPS telemetry.",
         con_2_t: "KiCad Schematic & Turnkey JLCPCB Packages",
@@ -1108,11 +1111,11 @@
         sp_uni_k: "Trường",
         sp_uni_v: "ĐH Khoa học Tự nhiên, ĐHQG-HCM",
         sp_maj_k: "Chuyên ngành",
-        sp_maj_v: "Điện tử – Điều khiển Tự động",
+        sp_maj_v: "Điện tử, Điều khiển Tự động",
         sp_loc_k: "Khu vực",
         sp_loc_v: "TP. Hồ Chí Minh, Việt Nam",
         bench_hdr_l: "Bàn Kiểm Thử Xung Số & Tín Hiệu Trực Tuyến",
-        bench_hdr_r: "Vi mạch RTL · Modbus RS485 · Lọc nhiễu DSP",
+        bench_hdr_r: "Vi mạch RTL, Modbus RS485, Lọc nhiễu DSP",
         work_hdr_l: "Danh Mục Dự Án Kỹ Thuật Trọng Điểm (7 Kho Mã Nguồn)",
         work_hdr_r: "Bấm [+] xem Sơ đồ Thanh ghi & Kiến trúc",
         p1_desc: "Khối IP ngoại vi UART chuẩn bus AMBA APB3 tổng hợp được trên phần cứng. Tích hợp máy trạng thái TX/RX (đồng bộ 2 tầng chống metastability, lọc xung nhiễu giả, lấy mẫu giữa bit) cùng 2 bộ đệm vòng 16×8 FIFO, thanh ghi chia Baud 16-bit, cờ lỗi W1C và ngắt cứng IRQ.",
@@ -1123,7 +1126,7 @@
         p4_desc: "Ứng dụng tính toán khoa học 6 phân hệ OOP tách biệt hoàn toàn giao diện khỏi 16 thuật toán giải tích số độc lập (Newton-Raphson, lặp Banach thích nghi, nội suy Lagrange trọng tâm, sai phân O(h⁴), tích phân Simpson 1/3 & 3/8), vượt qua 25/25 ca kiểm thử tự động.",
         p5_desc: "Nền tảng thu thập chuỗi thời gian lịch sử giá thương mại điện tử nhằm phát hiện hành vi nâng giá khống trước đợt sale và đo lường mức giảm giá thực chất.",
         stack_hdr_l: "Năng Lực Kỹ Thuật Cốt Lõi",
-        stack_hdr_r: "Vi mạch · Nhúng Công nghiệp · Tín hiệu & Phần mềm",
+        stack_hdr_r: "Vi mạch, Nhúng Công nghiệp, Tín hiệu & Phần mềm",
         con_hdr_l: "Nhận Thiết Kế Phần Cứng, Firmware & Công Cụ Kỹ Thuật",
         con_hdr_r: "Báo giá trọn gói theo mốc bàn giao hoặc $25 USD/giờ",
         con_1_t: "Firmware STM32 / ESP32 & Giao Tiếp RS485 Công Nghiệp",
@@ -1164,8 +1167,8 @@
     document.getElementById("copyEmailBtn").addEventListener("click", function () {
       const btn = this;
       navigator.clipboard.writeText("danhle2305@gmail.com").then(function () {
-        btn.textContent = "COPIED ✓";
-        setTimeout(function () { btn.textContent = "COPY EMAIL"; }, 1800);
+        btn.textContent = "Copied ✓";
+        setTimeout(function () { btn.textContent = "Copy email"; }, 1800);
       });
     });
 
@@ -1262,7 +1265,7 @@
       const hexStr = "0x" + byteVal.toString(16).toUpperCase().padStart(2, "0");
       const ascii = (byteVal >= 32 && byteVal <= 126) ? ` ('${String.fromCharCode(byteVal)}')` : "";
       document.getElementById("uartRegReadout").innerHTML =
-        `APB 0x00 TXDATA = <code>${hexStr}</code>${ascii} · 0x0C CTRL = <code>${ctrlHex}</code> · LSB-first: <code>${lsbList.join(" ")}</code>`;
+        `APB 0x00 TXDATA = <code>${hexStr}</code>${ascii}, 0x0C CTRL = <code>${ctrlHex}</code>, LSB-first: <code>${lsbList.join(" ")}</code>`;
     }
 
     document.getElementById("uartHex").addEventListener("input", renderUartWaveform);
@@ -1314,9 +1317,9 @@
 
       const faultEl = document.getElementById("modbusFaultLine");
       if (flags.length === 0) {
-        faultEl.innerHTML = `Status: <span class="state-ok">NOMINAL (fault_mask = 0x00)</span> · MQTT <code>{"alarm":false}</code>`;
+        faultEl.innerHTML = `Status: <span class="state-ok">NOMINAL (fault_mask = 0x00)</span>, MQTT <code>{"alarm":false}</code>`;
       } else {
-        faultEl.innerHTML = `Status: <span class="state-fault">ALARM LATCHED → ${flags.join(" | ")}</span> · MQTT <code>{"alarm":true}</code>`;
+        faultEl.innerHTML = `Status: <span class="state-fault">ALARM LATCHED → ${flags.join(" | ")}</span>, MQTT <code>{"alarm":true}</code>`;
       }
     }
     ["slVa", "slVc", "slTemp"].forEach(function (id) {
@@ -1375,7 +1378,7 @@
       const rmsFilt = Math.sqrt(filtErrSq / N);
       const snrGain = 20 * Math.log10((rmsRaw + 1e-6) / (rmsFilt + 1e-6));
       document.getElementById("dspStats").innerHTML =
-        `Difference Eq: <code>y[n] = ${alpha.toFixed(2)}·x[n] + ${(1 - alpha).toFixed(2)}·y[n−1]</code> · Noise RMS change: <code>${snrGain >= 0 ? "-" : "+"}${Math.abs(snrGain).toFixed(1)} dB</code>`;
+        `Difference Eq: <code>y[n] = ${alpha.toFixed(2)}·x[n] + ${(1 - alpha).toFixed(2)}·y[n−1]</code>, Noise RMS change: <code>${snrGain >= 0 ? "-" : "+"}${Math.abs(snrGain).toFixed(1)} dB</code>`;
     }
     ["slNoise", "slAlpha"].forEach(function (id) {
       document.getElementById(id).addEventListener("input", renderDspWaveform);
